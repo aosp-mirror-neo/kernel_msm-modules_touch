@@ -13,11 +13,13 @@ ifeq ($(TOUCH_DLKM_ENABLE),  true)
 	LOCAL_PATH := $(call my-dir)
 	include $(CLEAR_VARS)
 
+	BOARD_OPENSOURCE_DIR ?= vendor/qcom/opensource
+
 	# This makefile is only for DLKM
 	ifneq ($(findstring vendor,$(LOCAL_PATH)),)
 
 	ifneq ($(findstring opensource,$(LOCAL_PATH)),)
-		TOUCH_BLD_DIR := $(shell pwd)/vendor/qcom/opensource/touch-drivers
+		TOUCH_BLD_DIR := $(shell pwd)/$(BOARD_OPENSOURCE_DIR)/touch-drivers
 	endif # opensource
 
 	DLKM_DIR := $(TOP)/$(BOARD_COMMON_DIR)/dlkm
